@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pong Hero — Apprends le ping-pong simplement et sans jargon : décoder les effets, réussir et renvoyer chaque service, vidéos gratuites en français, quiz et simulateur jeu vidéo 3D.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Pong Hero · Apprendre le Ping-Pong, les Services et les Effets en 3D</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pong.css">
+  <script defer src="assets/ads.js"></script>
+  <script defer src="assets/academy.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu principal</a>
+
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PH</span>
+      <span>Pong Hero</span>
+    </a>
+
+    <nav id="nav" class="nav" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Académie</a>
+      <a href="#bases">Bases</a>
+      <a href="#effets">Labo des effets</a>
+      <a href="#services">Services &amp; Remises</a>
+      <a href="#videos">Vidéos FR</a>
+      <a href="#quiz">Quiz</a>
+      <a href="simulateur.html" class="nav-cta">Simulateur 3D →</a>
+    </nav>
+
+    <div class="controls">
+      <a class="xp-pill" href="#quiz" id="header-xp-link" title="Ta progression débutant sauvegardée localement">
+        <span>XP</span>
+        <strong id="xp-counter">0 pts</strong>
+      </a>
+      <button class="icon-btn" type="button" id="open-search-btn" aria-label="Rechercher un conseil, un effet ou une vidéo">⌕</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">◐</button>
+      <button class="icon-btn mobile-toggle" type="button" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero hero-blueprint">
+      <div class="wrap hero-grid">
+        <div class="enter">
+          <span class="eyebrow">ACADÉMIE TENNIS DE TABLE · ZÉRO JARGON</span>
+          <h1>Arrête de manger les effets au service. Comprends enfin la balle.</h1>
+          <p class="lead">
+            Pourquoi ta balle plonge tout droit dans le filet sur un petit service tout doux, ou s’envole au plafond dès que tu effleures la raquette ? Ici, on t’explique la physique du ping-pong en langage humain, puis tu t’entraînes en conditions réelles face à ton avatar 3D.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="simulateur.html">Jouer au Simulateur 3D →</a>
+            <a class="btn" href="#effets">Tester le Labo des effets</a>
+            <a class="btn" href="#quiz">Faire le Quiz diagnostic</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Contenu de la formation">
+            <div class="hero-stat-item">
+              <strong>5 effets décodés</strong>
+              <span>Coupé, lifté, pioche, marteau et faux-effet mou</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>Simulateur 3D</strong>
+              <span>Modes Retour, Atelier Serveur et Match 11 pts</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>12 vidéos FR + 15 quiz</strong>
+              <span>Cours gratuits vérifiés et cas pratiques de match</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-frame enter delay">
+          <div class="showcase-media">
+            <img src="assets/img/coach-hero.jpg" alt="Coach Anthony en 3D exécutant un service brossé avec trajectoire cyan au-dessus du filet" width="1280" height="720" fetchpriority="high">
+            <div class="showcase-overlay">
+              <span>COACH 3D · LECTURE D’IMPACT</span>
+              <a href="simulateur.html" style="color:inherit">Ouvrir l’arène 3D →</a>
+            </div>
+          </div>
+          <div class="quick-decoder">
+            <span class="quick-decoder-label">DÉCODEUR EXPRESS — QUE SE PASSE-T-IL SI JE METS MA RAQUETTE TOUT DROIT ?</span>
+            <div class="decoder-pills" role="group" aria-label="Choisir un service reçu">
+              <button type="button" class="decoder-btn" data-decode="backspin" aria-pressed="true">Service Coupé</button>
+              <button type="button" class="decoder-btn" data-decode="topspin" aria-pressed="false">Service Lifté</button>
+              <button type="button" class="decoder-btn" data-decode="pendulum" aria-pressed="false">Pioche (Latéral)</button>
+              <button type="button" class="decoder-btn" data-decode="nospin" aria-pressed="false">Service Mou (Piège)</button>
+            </div>
+            <div class="decoder-output" id="decoder-output" aria-live="polite">
+              <strong>Catastrophe : filet direct !</strong> La balle tourne à l’envers : dès qu’elle touche ton caoutchouc, elle grimpe pas, elle plonge vers le sol. <em>Remède : ouvre ta raquette vers le plafond comme un plateau de serveur (+35°) et pousse doucement devant.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- SECTION 01 : BASES & CONSEILS VULGARISÉS -->
+      <section class="section" id="bases">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MODULE 01 / LES FONDATIONS SANS BLABLA</span>
+            <h2>Les 3 gestes qui règlent 80 % des galères d’un débutant</h2>
+            <p>Avant même de parler d’effets tordus, si tu tiens ta raquette comme une poêle à frire ou que tu joues jambes tendues, tu subiras chaque point.</p>
+          </div>
+          <a class="btn" href="simulateur.html?mode=serve">Pratiquer le lancer en 3D →</a>
+        </div>
+
+        <div class="grid three">
+          <article class="card media-card reveal">
+            <img class="media-card-img" src="assets/img/coach-grip.jpg" alt="Avatar 3D montrant la prise orthodoxe détendue avec l'index le long du caoutchouc rouge" width="1152" height="864" loading="lazy">
+            <div class="media-card-body">
+              <span class="eyebrow">01 / PRISE SHAKEHAND</span>
+              <h3>Serre ta raquette à 3 sur 10, pas comme un marteau</h3>
+              <p>Imagine que tu serres la main d’un ami. Tes 3 derniers doigts entourent le manche sans crisper, le pouce se pose devant, et <strong>ton index s’allonge en bas du caoutchouc</strong> comme un gouvernail.</p>
+              <div class="analogy-box">
+                <strong>Pourquoi c’est vital</strong>
+                Poignet crispé = zéro fouetté = impossible de frotter la balle. Dès que tu relâches la main, ton poignet devient un ressort naturel.
+              </div>
+            </div>
+          </article>
+
+          <article class="card media-card reveal">
+            <img class="media-card-img" src="assets/img/coach-serve-toss.jpg" alt="Avatar 3D lançant la balle verticalement depuis sa paume ouverte à plat derrière la table" width="1152" height="864" loading="lazy">
+            <div class="media-card-body">
+              <span class="eyebrow">02 / SERVICE LÉGAL (16 CM)</span>
+              <h3>Main plate, balle visible, lancer droit comme un « i »</h3>
+              <p>Fini le service de garage où on pince la balle dans les doigts ! Pose la balle au creux de ta <strong>paume ouverte à plat</strong>, derrière la ligne blanche, et lance-la verticalement d’au moins <strong>16 cm</strong> (la hauteur d’un grand téléphone).</p>
+              <div class="analogy-box">
+                <strong>L’astuce de malin</strong>
+                Tu ne frappes la balle que quand elle redescend. Plus tu enlèves vite ton bras libre, mieux tu peux engager le buste pour frotter fort.
+              </div>
+            </div>
+          </article>
+
+          <article class="card media-card reveal">
+            <img class="media-card-img" src="assets/img/coach-original.jpg" alt="Coach Anthony en tenue d'entraîneur devant la table avec panier de balles" width="1024" height="576" loading="lazy">
+            <div class="media-card-body">
+              <span class="eyebrow">03 / POSTURE &amp; LECTURE</span>
+              <h3>La posture du « gorille sur ressorts »</h3>
+              <p>Si tes genoux sont droits, tu es déjà en retard. Fléchis les jambes, penche légèrement les épaules en avant (poids sur l’avant des pieds) et garde ta <strong>raquette haute devant le nombril</strong>, jamais pendante le long de la cuisse.</p>
+              <div class="analogy-box">
+                <strong>Où regarder au service ?</strong>
+                Fixe la raquette de l’adversaire à l’instant exact où elle touche la balle. C’est ce quart de seconde qui trahit 100 % de l’effet.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid" style="margin-top:24px">
+          <article class="card reveal">
+            <span class="eyebrow">DIAGNOSTIC MINUTE</span>
+            <h3>Les 5 erreurs classiques qui te font perdre des points gratuits</h3>
+            <div class="stack" style="gap:0">
+              <details open>
+                <summary>1. « Je tape à plat alors que la balle est plus basse que le filet »</summary>
+                <p>Physiquement impossible : la ligne droite entre une balle basse et la table adverse traverse le filet ! Dès que la balle est sous la hauteur du filet, tu dois soit <strong>pousser dessous</strong> (poussette), soit <strong>brosser vers le haut</strong> (topspin/flip) pour créer une courbe en cloche qui retombe.</p>
+              </details>
+              <details>
+                <summary>2. « Je recule à 2 mètres dès qu’on me sert vite »</summary>
+                <p>Reculer laisse le temps à l’effet latéral de s’amplifier et t’ouvre des angles énormes. Reste à <strong>40–60 cm de la table</strong>, fais un petit pas chassé sur le côté et utilise simplement la vitesse adverse en posant ta raquette en <strong>bloc</strong> devant toi.</p>
+              </details>
+              <details>
+                <summary>3. « Je regarde uniquement la balle au lieu du geste adverse »</summary>
+                <p>Une balle blanche toute lisse ne te dira pas dans quel sens elle tourne. Regarde le <strong>sens du coup de brosse</strong> : raquette qui descend = coupé ; qui remonte = lifté ; qui va vers ta droite = ta balle partira à droite !</p>
+              </details>
+              <details>
+                <summary>4. « J’ouvre ma raquette par réflexe sur tous les services courts »</summary>
+                <p>C’est le piège numéro 1 en club ! Le serveur fait un grand cinéma avec son bras mais touche la balle à plat (service mou). Si tu ouvres ta raquette comme sur un coupé, tu lui offres une balle haute à 30 cm au-dessus du filet : punition immédiate.</p>
+              </details>
+              <details>
+                <summary>5. « Je vise toujours les coins et je fais plein de fautes »</summary>
+                <p>En débutant, la zone la plus rentable n’est pas la ligne blanche : c’est <strong>le coude / le ventre de l’adversaire</strong> (le point d’hésitation entre son coup droit et son revers). Zéro risque pour toi, blocage total pour lui !</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="eyebrow">TA FEUILLE DE ROUTE</span>
+            <h3>Checklist pratique avant ton prochain match</h3>
+            <p>Coche au fur et à mesure ce que tu maîtrises (sauvegardé sur ton navigateur) :</p>
+            <div class="checklist" id="beginner-checklist">
+              <label><input type="checkbox" data-check="grip"> <span>Je tiens ma raquette souplement (3/10) avec l’index posé en bas du revêtement.</span></label>
+              <label><input type="checkbox" data-check="knees"> <span>Ma raquette revient toujours devant mon nombril entre deux frappes.</span></label>
+              <label><input type="checkbox" data-check="read-cut"> <span>Je sais ouvrir ma raquette (+35°) pour remettre un service coupé sans faire filet.</span></label>
+              <label><input type="checkbox" data-check="read-top"> <span>Je sais fermer ma raquette (-25°) en bloc quand la balle arrive liftée ou rapide.</span></label>
+              <label><input type="checkbox" data-check="read-side"> <span>Sur un service latéral, je vise du côté d’où partait la raquette du serveur (ou plein centre).</span></label>
+              <label><input type="checkbox" data-check="own-serves"> <span>Je possède 2 services fiables : un coupé court et un rapide long ayant le même début de geste.</span></label>
+            </div>
+            <div style="margin-top:16px">
+              <div class="slider-head" style="margin-bottom:6px">
+                <span>Progression fondamentaux</span>
+                <output id="checklist-output">0 / 6 acquis</output>
+              </div>
+              <div class="progress" role="progressbar" id="checklist-bar" aria-label="Fondamentaux acquis" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                <span style="width:0%"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02 : LABORATOIRE INTERACTIF DES EFFETS -->
+      <section class="section" id="effets">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MODULE 02 / LABORATOIRE PHYSIQUE INTERACTIF</span>
+            <h2>Comprendre les 5 effets en 30 secondes (et régler ton angle de raquette)</h2>
+            <p>Choisis l’effet envoyé par l’adversaire, puis bouge <strong>l’inclinaison de ta raquette</strong> ci-dessous pour voir en direct si ta remise finit dans le filet, dehors ou sur la table.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn small" id="lab-anim-toggle">Pause animation</button>
+            <button type="button" class="btn small primary" id="lab-auto-fix">Régler l’angle idéal</button>
+          </div>
+        </div>
+
+        <div class="ads-tablist" role="tablist" aria-label="Types d'effets au tennis de table" id="spin-tablist">
+          <button type="button" role="tab" class="ads-tab" id="tab-backspin" aria-selected="true" data-spin="backspin">1. Coupé (Backspin)</button>
+          <button type="button" role="tab" class="ads-tab" id="tab-topspin" aria-selected="false" tabindex="-1" data-spin="topspin">2. Lifté (Topspin)</button>
+          <button type="button" role="tab" class="ads-tab" id="tab-pendulum" aria-selected="false" tabindex="-1" data-spin="pendulum">3. Latéral Pioche</button>
+          <button type="button" role="tab" class="ads-tab" id="tab-tomahawk" aria-selected="false" tabindex="-1" data-spin="tomahawk">4. Latéral Marteau</button>
+          <button type="button" role="tab" class="ads-tab" id="tab-nospin" aria-selected="false" tabindex="-1" data-spin="nospin">5. Mou / Sans effet</button>
+        </div>
+
+        <div class="spin-lab-grid" role="tabpanel" id="spin-tabpanel" aria-labelledby="tab-backspin">
+          <div class="lab-stage">
+            <div class="diagram-bar">
+              <span id="lab-fig-title">FIG. 02 — SIMULATEUR DE REBOND : EFFET COUPÉ</span>
+              <span id="lab-rpm-tag">ROTATION ARRIÈRE · ~65 TR/S</span>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <svg id="spin-lab-svg" viewBox="0 0 680 300" role="img" aria-label="Schéma interactif de la trajectoire de balle selon l'effet reçu et l'inclinaison de ta raquette">
+                <!-- Background reference lines -->
+                <line x1="30" y1="220" x2="650" y2="220" stroke="var(--line)" stroke-dasharray="4 4"/>
+                <!-- Table side profile -->
+                <rect x="80" y="218" width="500" height="10" rx="2" fill="var(--accent2)"/>
+                <line x1="80" y1="218" x2="580" y2="218" stroke="var(--panel)" stroke-width="2"/>
+                <!-- Table legs -->
+                <rect x="130" y="228" width="10" height="52" fill="var(--line-strong)"/>
+                <rect x="520" y="228" width="10" height="52" fill="var(--line-strong)"/>
+                <!-- Net in center (x=330) -->
+                <rect x="328" y="180" width="4" height="38" fill="var(--text)"/>
+                <line x1="330" y1="180" x2="330" y2="218" stroke="var(--panel)" stroke-dasharray="3 3"/>
+
+                <!-- Labels -->
+                <text x="100" y="252" fill="var(--muted)" font-size="11" font-family="monospace">SERVEUR ADVERSE</text>
+                <text x="455" y="252" fill="var(--accent)" font-size="11" font-family="monospace" font-weight="bold">TOI (RECEVEUR)</text>
+
+                <!-- Top-down mini inset for lateral deviation -->
+                <g transform="translate(470, 14)">
+                  <rect x="0" y="0" width="186" height="92" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+                  <text x="10" y="16" fill="var(--muted)" font-size="9.5" font-family="monospace">VUE DU DESSUS (LATÉRAL)</text>
+                  <rect x="16" y="24" width="154" height="58" rx="2" fill="var(--bg2)" stroke="var(--accent2)"/>
+                  <line x1="93" y1="24" x2="93" y2="82" stroke="var(--line-strong)" stroke-width="1.5"/>
+                  <line x1="16" y1="53" x2="170" y2="53" stroke="var(--line)" stroke-dasharray="2 2"/>
+                  <path id="svg-top-serve-path" d="M 26 53 Q 93 53 156 53" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <path id="svg-top-return-path" d="M 156 53 Q 105 53 42 53" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+                  <circle id="svg-top-target-dot" cx="42" cy="53" r="4" fill="var(--accent)"/>
+                </g>
+
+                <!-- Server paddle & incoming trajectory -->
+                <g id="svg-server-group" transform="translate(88, 152)">
+                  <line x1="-14" y1="-10" x2="14" y2="10" stroke="var(--danger)" stroke-width="5" stroke-linecap="round"/>
+                  <text x="-20" y="-22" fill="var(--muted)" font-size="10" font-family="monospace" id="svg-server-gesture">Brosse dessous ↘</text>
+                </g>
+
+                <path id="svg-incoming-path" d="M 95 156 Q 160 140 205 214 Q 295 152 405 214 Q 465 174 548 168" fill="none" stroke="var(--line-strong)" stroke-width="2.2" stroke-dasharray="5 5"/>
+
+                <!-- Return trajectory computed dynamically -->
+                <path id="svg-return-path" d="M 548 168 Q 410 130 210 214" fill="none" stroke="var(--success)" stroke-width="3.2"/>
+
+                <!-- Receiver Paddle (rotates with slider!) -->
+                <g id="svg-receiver-paddle" transform="translate(554, 168) rotate(-32)">
+                  <line x1="0" y1="-26" x2="0" y2="26" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="-3" y1="-24" x2="-3" y2="24" stroke="var(--danger)" stroke-width="3" stroke-linecap="round"/>
+                </g>
+
+                <!-- Spinning animated ball -->
+                <g id="svg-anim-ball" transform="translate(260, 175)">
+                  <circle r="10" fill="var(--panel)" stroke="var(--text)" stroke-width="1.8"/>
+                  <path d="M -9 0 A 9 9 0 0 1 9 0" fill="var(--warn)" opacity="0.85"/>
+                  <circle id="svg-spin-arrow" r="14" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="16 10"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lab-controls">
+              <div class="grid">
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label for="lab-pitch-slider">Inclinaison verticale (Fermée ↔ Ouverte)</label>
+                    <output id="lab-pitch-out" for="lab-pitch-slider">+32° Ouverte</output>
+                  </div>
+                  <input type="range" id="lab-pitch-slider" min="-40" max="45" value="32" step="1">
+                  <small>Négatif = penchée vers la table (toit) · Positif = ouverte vers le plafond (plateau)</small>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label for="lab-yaw-slider">Visée latérale (Gauche ↔ Droite)</label>
+                    <output id="lab-yaw-out" for="lab-yaw-slider">0° Plein centre</output>
+                  </div>
+                  <input type="range" id="lab-yaw-slider" min="-30" max="30" value="0" step="1">
+                  <small>Utile pour contrer la Pioche (viser gauche/centre) ou le Marteau (viser droite/centre)</small>
+                </div>
+              </div>
+
+              <div class="lab-verdict is-good" id="lab-verdict-box" role="status" aria-live="polite">
+                <div>
+                  <strong id="lab-verdict-title">Remise parfaite sur la table !</strong>
+                  <div id="lab-verdict-desc" style="font-size:13.5px;margin-top:3px">Ton plateau ouvert (+32°) compense exactement la plongée de l’effet coupé : la balle passe le filet en rase-mottes.</div>
+                </div>
+                <a class="btn small" id="lab-try-3d-link" href="simulateur.html?serve=backspin">Jouer ce cas en 3D →</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card spin-detail-card">
+            <div>
+              <span class="eyebrow" id="spin-card-tag">EFFET 01 / BACKSPIN</span>
+              <h3 id="spin-card-title" style="font-size:21px">L’effet Coupé : « la balle qui refuse d’avancer »</h3>
+              <p id="spin-card-intro">Le serveur passe sa raquette SOUS la balle comme s’il tranchait une part de pizza. La balle tourne vers lui.</p>
+            </div>
+
+            <div class="spin-kv">
+              <div class="spin-kv-item">
+                <small>1. Comment le repérer en 0,3 seconde</small>
+                <p id="spin-clue">La raquette adverse est couchée presque à l’horizontale et glisse d’arrière en avant SOUS l’équateur de la balle.</p>
+              </div>
+              <div class="spin-kv-item">
+                <small>2. Ce que subit ta raquette</small>
+                <p id="spin-physics">En touchant ton caoutchouc adhérent, la balle « s’accroche » et tire violemment vers le bas : filet garanti si tu joues droit.</p>
+              </div>
+              <div class="spin-kv-item">
+                <small>3. Comment la renvoyer sans stresser</small>
+                <p id="spin-return">Ouvre ta raquette vers le plafond (+30° à +40°) et accompagne doucement sous la balle (poussette), ou frotte fort vers le haut.</p>
+              </div>
+              <div class="spin-kv-item">
+                <small>4. Comment le faire toi-même au service</small>
+                <p id="spin-create">Incline ta raquette comme un plateau, vise le pôle Sud de la balle et donne un coup de poignet sec et rasant sans taper.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 03 : SERVICES & REMISES -->
+      <section class="section" id="services">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MODULE 03 / LE MANUEL DU SERVEUR &amp; DU RELANCEUR</span>
+            <h2>Les 6 services incontournables : comment les faire et comment les punir</h2>
+            <p>Au ping-pong, le service est le seul coup où personne ne te gêne. Maîtrise ces recettes simples et clique sur <strong>Tester en 3D</strong> pour les répéter face au coach.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" style="margin-bottom:24px;padding:20px">
+          <div class="grid" style="align-items:center;gap:24px">
+            <img src="assets/img/coach-slice-demo.jpg" alt="Coach Anthony en 3D montrant comment incliner la raquette ouverte sous la balle pour couper" width="1152" height="864" loading="lazy" style="width:100%;border-radius:var(--radius-control);border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover">
+            <div>
+              <span class="eyebrow">LA RÈGLE D’OR UNIVERSELLE</span>
+              <h3 style="font-size:22px">Le truc infaillible pour ne plus jamais se tromper sur un service latéral</h3>
+              <p>Beaucoup de débutants s’embrouillent entre « latéral gauche » et « latéral droit ». Oublie les noms savants et retiens <strong>une seule phrase</strong> :</p>
+              <div class="notice" style="margin-bottom:16px">
+                <strong>Règle du balayage :</strong> Sur ta raquette, la balle gicle TOUJOURS dans la direction où allait la raquette du serveur au moment de l’impact.
+              </div>
+              <p style="margin-bottom:0;font-size:14.5px">Exemple : sa raquette balaie vers <strong>ta droite</strong> (service pioche d’un droitier) → dès que tu touches la balle, elle fuit vers <strong>ta droite</strong>. Pour ne pas la mettre dehors, oriente simplement ta face de raquette vers <strong>le centre ou ta gauche</strong> !</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filtrer les services par style">
+            <button type="button" class="btn small" data-service-filter="all" aria-pressed="true">Tous les services (6)</button>
+            <button type="button" class="btn small" data-service-filter="debutant" aria-pressed="false">Indispensables débutant</button>
+            <button type="button" class="btn small" data-service-filter="lateral" aria-pressed="false">Services latéraux (Pioche / Marteau)</button>
+            <button type="button" class="btn small" data-service-filter="piege" aria-pressed="false">Feintes &amp; Vitesse</button>
+          </div>
+          <small id="service-count" role="status">6 services affichés</small>
+        </div>
+
+        <div class="grid" id="services-grid">
+          <article class="card service-card reveal" data-category="debutant">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">01 / ASSURANCE-VIE</span>
+                <h3>Le Service Coupé Court</h3>
+              </div>
+              <span class="tag success">Priorité n°1</span>
+            </div>
+            <p>Ton arme anti-attaque : s’il rebondit deux fois du côté adverse tout près du filet, ton adversaire a la table sous sa raquette et ne peut pas smasher.</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>1er rebond au <strong>milieu</strong> de ton demi-camp (pas au fond !).</li>
+                  <li>Ouvre la raquette à 45° et rase le dessous de la balle d’un coup de poignet sec.</li>
+                  <li>Vise une trajectoire basse qui frôle le filet.</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Avance ton pied droit sous la table (reste pas loin !).</li>
+                  <li>Ouvre ton plateau (+35°) et glisse doucement vers l’avant.</li>
+                  <li>Option agressive : petit flip du poignet en brossant vers le haut.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=backspin">S’entraîner à le renvoyer en 3D →</a>
+              <a class="btn small" href="simulateur.html?mode=serve&amp;serve=backspin">Le servir en 3D</a>
+            </div>
+          </article>
+
+          <article class="card service-card reveal" data-category="debutant piege">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">02 / L’ARNAQUE PARFAITE</span>
+                <h3>Le « Faux Coupé » (Service Mou)</h3>
+              </div>
+              <span class="tag warn">Piège mortel</span>
+            </div>
+            <p>En soi, une balle sans effet est facile… sauf quand tout le monde croit qu’elle est coupée ! Tu gagnes des dizaines de points faciles en l’alternant avec ton vrai coupé.</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>Fais exactement la même préparation que ton service coupé.</li>
+                  <li>Touche la balle près du manche (là où la raquette va moins vite) presque à plat.</li>
+                  <li>Rajoute un grand geste « cinéma » sous la balle <em>après</em> qu’elle est partie !</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Repère le bruit plus sec (« poc ») et le logo de la balle qu’on arrive à lire en vol.</li>
+                  <li>Surtout <strong>n’ouvre pas</strong> ta raquette ! Garde-la verticale (0°).</li>
+                  <li>Pousse actif vers l’avant ou claque-la directement dans un angle.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=nospin">Déjouer la feinte en 3D →</a>
+              <a class="btn small" href="simulateur.html?mode=serve&amp;serve=nospin">Tester la feinte en 3D</a>
+            </div>
+          </article>
+
+          <article class="card service-card reveal" data-category="lateral">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">03 / LE ROI DU CIRCUIT</span>
+                <h3>Le Service Pioche (Pendulum)</h3>
+              </div>
+              <span class="tag">Effet Latéral</span>
+            </div>
+            <p>Ta raquette oscille de droite à gauche comme le balancier d’une horloge. Très facile à masquer en coupé-latéral ou en lifté-latéral rien qu’en changeant l’inclinaison.</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>Place-toi de profil dans le coin revers, coude relevé.</li>
+                  <li>Brosse le flanc de la balle de droite vers ta gauche.</li>
+                  <li>Fin de geste qui descend = coupé ; fin de geste qui remonte vers le menton = lifté !</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Face à un droitier, sa raquette est allée vers <strong>ta droite</strong>.</li>
+                  <li>Oriente ta raquette vers <strong>le milieu ou ta gauche</strong> pour absorber la fuite latérale.</li>
+                  <li>Attention s’il a remonté son poignet à la fin : ferme aussi un peu l’angle !</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=pendulum">Contrer la Pioche en 3D →</a>
+              <a class="btn small" href="simulateur.html?mode=serve&amp;serve=pendulum">Servir Pioche en 3D</a>
+            </div>
+          </article>
+
+          <article class="card service-card reveal" data-category="lateral">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">04 / SPÉCIAL FÉLIX LEBRUN</span>
+                <h3>Le Service Marteau (Tomahawk)</h3>
+              </div>
+              <span class="tag">Latéral inverse</span>
+            </div>
+            <p>L’exact opposé de la pioche : tu lèves la pointe de la raquette près de l’oreille et tu fouettes de gauche vers la droite. Ça envoie une balle qui fuit dans le revers d’un droitier !</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>Fléchis bien les genoux pour descendre les yeux à hauteur du filet.</li>
+                  <li>Tête de raquette vers le plafond, fouette le flanc gauche de la balle vers ta droite.</li>
+                  <li>Redoutable en version longue et rapide sur le revers adverse.</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Sa raquette a balayé vers <strong>ta gauche</strong> → la balle va gicler à gauche !</li>
+                  <li>Vise la moitié droite de sa table (son revers) ou plein milieu.</li>
+                  <li>La balle est souvent légèrement liftée : couvre la balle sans ouvrir.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=tomahawk">Contrer le Marteau en 3D →</a>
+              <a class="btn small" href="simulateur.html?mode=serve&amp;serve=tomahawk">Servir Marteau en 3D</a>
+            </div>
+          </article>
+
+          <article class="card service-card reveal" data-category="debutant piege">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">05 / SURPRISE ÉCLAIR</span>
+                <h3>Le Service Bombe Lifté Long</h3>
+              </div>
+              <span class="tag danger">Vitesse pure</span>
+            </div>
+            <p>Après trois petits services courts, tu lâches une flèche rasante qui rebondit tout au fond dans le ventre ou le revers adverse. Effet de surprise garanti.</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>Impacte la balle très bas, juste au-dessus du niveau de la table.</li>
+                  <li>1er rebond dans les <strong>15 premiers centimètres</strong> de ton côté !</li>
+                  <li>Frotte l’arrière-haut de la balle vers l’avant pour qu’elle plonge au fond en face.</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Pas de grand geste : pas le temps ! Fais un <strong>bloc fermé (-25°)</strong>.</li>
+                  <li>Prends la balle tôt au sommet du rebond devant toi.</li>
+                  <li>Si tu l’as anticipé : démarre en topspin horizontal sans tirer vers le plafond.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=topspin">Bloquer la Bombe en 3D →</a>
+              <a class="btn small" href="simulateur.html?mode=serve&amp;serve=topspin">Servir Bombe en 3D</a>
+            </div>
+          </article>
+
+          <article class="card service-card reveal" data-category="lateral piege">
+            <div class="service-card-head">
+              <div>
+                <span class="eyebrow">06 / NIVEAU AVANCÉ</span>
+                <h3>Le Coupé-Latéral Rentrant</h3>
+              </div>
+              <span class="tag">Effet combiné</span>
+            </div>
+            <p>Le double piège : il plonge vers le filet <em>et</em> dévie sur le côté en même temps. C’est le service qui rend fous les joueurs qui essaient de tout claquer.</p>
+            <div class="recipe-split">
+              <div class="recipe-col">
+                <h4>Comment le faire</h4>
+                <ul>
+                  <li>Casse le poignet vers l’intérieur et frotte en diagonale en bas à droite de la balle (service revers ou rentrant coup droit).</li>
+                  <li>Garde un 1er rebond assez proche du filet pour qu’il reste court.</li>
+                </ul>
+              </div>
+              <div class="recipe-col">
+                <h4>Comment le renvoyer</h4>
+                <ul>
+                  <li>Combine les deux corrections : <strong>ouvre un peu (+22°)</strong> contre le coupé ET <strong>vise du côté opposé à la fuite</strong>.</li>
+                  <li>En cas de doute en match : vise le <strong>centre de la table</strong>, ça te laisse 76 cm de marge de chaque côté !</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn small primary" href="simulateur.html?serve=sidespin_cut">Défier le Coupé-Latéral en 3D →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 04 : MEILLEURES VIDÉOS GRATUITES EN FRANÇAIS -->
+      <section class="section" id="videos">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MODULE 04 / VIDÉOTHÈQUE GRATUITE EN FRANÇAIS</span>
+            <h2>Les meilleures vidéos gratuites en français pour voir les gestes en vrai</h2>
+            <p>Sélection triée sur le volet (Jean-Philippe Gatien champion du monde, Sikana / FFTT, coachs NSJTT) : 100 % gratuit, en français, sans baratin théorique.</p>
+          </div>
+          <label class="field" style="min-width:240px">
+            Filtrer par mot-clé
+            <input type="search" id="video-search" placeholder="Pioche, coupé, prise, top…">
+          </label>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Catégories de vidéos">
+            <button type="button" class="btn small" data-video-cat="all" aria-pressed="true">Toutes (10)</button>
+            <button type="button" class="btn small" data-video-cat="bases" aria-pressed="false">Bases &amp; Prise</button>
+            <button type="button" class="btn small" data-video-cat="effets" aria-pressed="false">Comprendre les Effets</button>
+            <button type="button" class="btn small" data-video-cat="services" aria-pressed="false">Services</button>
+            <button type="button" class="btn small" data-video-cat="remises" aria-pressed="false">Remises &amp; Attaque</button>
+          </div>
+          <div class="actions">
+            <small id="video-count" role="status">10 vidéos disponibles</small>
+            <button type="button" class="btn small" id="video-reset-btn" hidden>Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="grid three" id="video-grid"></div>
+        <p class="notice warn" id="video-empty" hidden>Aucune vidéo ne correspond à ce filtre. Clique sur « Réinitialiser » pour tout réafficher.</p>
+      </section>
+
+      <!-- SECTION 05 : QUIZ INTERACTIF & DIAGNOSTIC -->
+      <section class="section" id="quiz" style="border-bottom:0">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MODULE 05 / ENTRAÎNEMENT CÉRÉBRAL</span>
+            <h2>Quiz Tactique : sauras-tu lire le service avant qu’il ne soit trop tard ?</h2>
+            <p>15 situations réelles de match réparties en 2 parcours. À chaque réponse, Coach Anthony t’explique le pourquoi physique sans langue de bois.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Choisir le parcours du quiz">
+            <button type="button" class="btn small" data-quiz-track="spins" aria-pressed="true">Parcours 1 : Services &amp; Effets (8)</button>
+            <button type="button" class="btn small" data-quiz-track="basics" aria-pressed="false">Parcours 2 : Bases &amp; Tactique (7)</button>
+          </div>
+        </div>
+
+        <div class="quiz-shell">
+          <aside class="card coach-sidebar-card">
+            <img class="coach-portrait" id="quiz-coach-img" src="assets/img/coach-original.jpg" alt="Portrait 3D du Coach Anthony" width="512" height="512" loading="lazy">
+            <div>
+              <span class="eyebrow" id="quiz-coach-status">COACH ANTHONY · EN DIRECT</span>
+              <div class="coach-bubble" id="quiz-coach-speech" aria-live="polite">
+                On commence ! Lis bien le geste de l’adversaire décrit dans la question : tout l’indice est dans la direction de sa raquette au contact.
+              </div>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;font:600 12px var(--font-mono);color:var(--muted)">
+                <span>Score parcours : <strong id="quiz-score-label" style="color:var(--accent)">0 / 8</strong></span>
+                <span>Série : <strong id="quiz-streak-label">0</strong></span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="card stack" id="quiz-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <span class="eyebrow" id="quiz-q-meta" style="margin:0">PARCOURS EFFETS · QUESTION 1 / 8</span>
+              <span class="tag" id="quiz-q-tag">Lecture d’impact</span>
+            </div>
+
+            <div class="progress" role="progressbar" id="quiz-progress" aria-label="Progression du quiz" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+              <span id="quiz-progress-bar" style="width:12.5%"></span>
+            </div>
+
+            <h3 id="quiz-question-title" style="font-size:20px;line-height:1.35;margin:4px 0 0">Chargement de la situation…</h3>
+
+            <div class="quiz-options" id="quiz-options" role="group" aria-label="Choix de réponse"></div>
+
+            <div class="notice" id="quiz-explanation" hidden></div>
+
+            <div class="actions" style="justify-content:space-between">
+              <button type="button" class="btn" id="quiz-restart-btn">Recommencer le parcours</button>
+              <div class="actions">
+                <a class="btn" id="quiz-sim-cta" href="simulateur.html">Pratiquer en 3D →</a>
+                <button type="button" class="btn primary" id="quiz-next-btn" disabled>Question suivante →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>PONG HERO · Académie &amp; Simulateur 3D · Identité Anthony Design System (ADS 1.0)</span>
+      <span>
+        <a href="simulateur.html">Simulateur 3D</a> ·
+        <a href="#effets">Labo des effets</a> ·
+        <a href="#videos">Vidéos FR</a> ·
+        <a href="#quiz">Quiz</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- MODAL RECHERCHE GLOBALE -->
+  <dialog id="search-dialog" aria-labelledby="search-title" closedby="any">
+    <div class="section-head" style="margin-bottom:14px">
+      <h1 id="search-title" style="font-size:20px;margin:0">Rechercher dans Pong Hero</h1>
+      <form method="dialog"><button class="btn small" value="close">Fermer</button></form>
+    </div>
+    <label class="field">
+      Que veux-tu apprendre ou corriger ?
+      <input class="search-input" id="global-search-input" type="search" placeholder="Ex : service pioche, balle dans le filet, marteau, prise…" autocomplete="off" autofocus>
+    </label>
+    <ul id="global-search-results" class="search-list" style="list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px"></ul>
+  </dialog>
+
+  <!-- MODAL LECTEUR VIDÉO YOUTUBE NOCOOKIE -->
+  <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-modal-title" closedby="any">
+    <div class="section-head" style="margin-bottom:4px">
+      <div>
+        <span class="eyebrow" id="video-modal-channel" style="margin-bottom:4px">COURS VIDÉO FR</span>
+        <h1 id="video-modal-title" style="font-size:19px;margin:0">Lecture vidéo</h1>
+      </div>
+      <div class="actions">
+        <a class="btn small" id="video-modal-ext" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <form method="dialog"><button class="btn small primary" value="close" autofocus>Fermer</button></form>
+      </div>
+    </div>
+    <div class="video-embed-frame" id="video-embed-container"></div>
+    <p id="video-modal-takeaway" style="margin:12px 0 0;font-size:13.5px;color:var(--muted)"></p>
+  </dialog>
+</body>
+</html>

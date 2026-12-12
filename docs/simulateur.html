@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulateur 3D Pong Hero — Apprends à lire, renvoyer et créer les effets au service (coupé, lifté, pioche, marteau, service mou) en mode jeu vidéo 3D avec ton avatar.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Simulateur 3D · Pong Hero — Maîtriser les Services &amp; Effets</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pong.css">
+  <script defer src="assets/ads.js"></script>
+  <script type="module" src="assets/simulator3d.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au simulateur 3D</a>
+
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PH</span>
+      <span>Pong Hero <small style="font-weight:500;font-size:12px">· Arène 3D</small></span>
+    </a>
+
+    <nav id="nav" class="nav" aria-label="Navigation principale">
+      <a href="index.html">← Retour à l’Académie</a>
+      <a href="index.html#effets">Labo 2D</a>
+      <a href="index.html#services">Fiches Services</a>
+      <a href="index.html#videos">Vidéos FR</a>
+      <a href="index.html#quiz">Quiz</a>
+      <a href="simulateur.html" class="nav-cta" aria-current="page">Simulateur 3D</a>
+    </nav>
+
+    <div class="controls">
+      <span class="xp-pill" title="Points d'expérience gagnés">
+        <span>XP</span>
+        <strong id="sim-xp-counter">0 pts</strong>
+      </span>
+      <button class="icon-btn" type="button" id="help-modal-btn" aria-label="Comment jouer et contrôles">?</button>
+      <button class="icon-btn" type="button" id="sound-toggle-btn" aria-label="Activer ou couper le son" title="Son">♪</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">◐</button>
+      <button class="icon-btn mobile-toggle" type="button" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="sim-layout">
+    <!-- COLONNE GAUCHE : ARÈNE 3D WEBGL -->
+    <section class="sim-stage-card" aria-label="Arène de tennis de table 3D">
+      <div class="sim-topbar">
+        <div class="mode-switcher" role="group" aria-label="Mode de jeu 3D">
+          <button type="button" class="btn small" data-game-mode="return" aria-pressed="true" id="mode-btn-return">1. Retour de service</button>
+          <button type="button" class="btn small" data-game-mode="serve" aria-pressed="false" id="mode-btn-serve">2. À toi de servir (Avatar 3D)</button>
+          <button type="button" class="btn small" data-game-mode="match" aria-pressed="false" id="mode-btn-match">3. Match 11 pts</button>
+        </div>
+
+        <div class="scoreboard-hud" aria-label="Tableau des scores">
+          <div class="score-box">
+            <span>TOI</span>
+            <b id="score-player">0</b>
+          </div>
+          <div class="score-box">
+            <span>COACH 3D</span>
+            <b id="score-coach">0</b>
+          </div>
+          <div class="score-box" title="Série de remises réussies">
+            <span>SÉRIE</span>
+            <b id="score-streak">0</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEWPORT 3D -->
+      <div class="canvas-viewport" id="canvas-container">
+        <canvas id="pong-3d-canvas" aria-label="Table de ping-pong 3D interactive avec le Coach Anthony"></canvas>
+
+        <div class="hud-banner">
+          <div class="hud-chip" id="hud-left-status">
+            MODE : <strong id="hud-mode-label">ACADÉMIE DU RETOUR</strong><br>
+            <span id="hud-spin-readout">Service en approche : observe le geste du Coach !</span>
+          </div>
+          <div class="hud-chip" style="text-align:right">
+            TA RAQUETTE : <strong id="hud-racket-readout">+34° Ouverte · Centre</strong><br>
+            <span id="hud-speed-readout">Déplace la souris sur la table · Espace = Servir</span>
+          </div>
+        </div>
+
+        <div class="hud-toast-center" id="hud-center-banner" hidden>Prêt !</div>
+      </div>
+
+      <!-- BARRE DE CONTRÔLES RAPIDES SOUS LE CANVAS -->
+      <div class="sim-quickbar" id="return-quickbar">
+        <div class="stance-group" role="group" aria-label="Inclinaison rapide de ta raquette">
+          <small class="mono" style="margin-right:4px">ANGLE :</small>
+          <button type="button" class="stance-btn" data-stance-pitch="34" aria-pressed="true" id="btn-stance-open">
+            <kbd>1</kbd> Plateau ouvert (+34° · Anti-Coupé)
+          </button>
+          <button type="button" class="stance-btn" data-stance-pitch="0" aria-pressed="false" id="btn-stance-neutral">
+            <kbd>2</kbd> Neutre / Flip (0° · Anti-Mou)
+          </button>
+          <button type="button" class="stance-btn" data-stance-pitch="-26" aria-pressed="false" id="btn-stance-closed">
+            <kbd>3</kbd> Bloc fermé (-26° · Anti-Lifté)
+          </button>
+        </div>
+
+        <div class="stance-group" role="group" aria-label="Compensation latérale">
+          <small class="mono" style="margin-right:4px">VISÉE :</small>
+          <button type="button" class="stance-btn" data-stance-yaw="-18" aria-pressed="false" id="btn-aim-left">
+            <kbd>Q</kbd> ← Gauche
+          </button>
+          <button type="button" class="stance-btn" data-stance-yaw="0" aria-pressed="true" id="btn-aim-center">
+            <kbd>S</kbd> Centre
+          </button>
+          <button type="button" class="stance-btn" data-stance-yaw="18" aria-pressed="false" id="btn-aim-right">
+            <kbd>D</kbd> Droite →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLONNE DROITE : COACH 3D EN DIRECT + RÉGLAGES DE JEU -->
+    <aside class="sim-panel" aria-label="Conseils du Coach et réglages">
+      <!-- PORTRAIT COACH 3D DYNAMIQUE -->
+      <div class="coach-hud-card">
+        <img class="coach-hud-avatar" id="sim-coach-avatar" src="assets/img/coach-original.jpg" alt="Avatar 3D Coach Anthony" width="152" height="152">
+        <div class="coach-hud-text">
+          <span class="eyebrow" id="sim-coach-badge" style="margin-bottom:2px">COACH ANTHONY 3D</span>
+          <h2 id="sim-coach-headline">Prêt à décoder mes services ?</h2>
+          <p id="sim-coach-message" aria-live="polite">
+            Regarde bien mon bras en 3D : si je coupe SOUS la balle, choisis « Plateau ouvert (+34°) » avant qu’elle n’arrive sur ta raquette, puis clique sur « Lancer la balle » !
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION PRINCIPALE + AIDES DÉBUTANT -->
+      <div class="card stack" style="padding:18px">
+        <div class="actions">
+          <button type="button" class="btn primary" id="serve-trigger-btn" style="flex:1">
+            ▶ Lancer le service (Espace)
+          </button>
+          <button type="button" class="btn" id="slowmo-toggle-btn" aria-pressed="false" title="Ralenti débutant 0.68x pour mieux lire l'effet">
+            Ralenti 0.7×
+          </button>
+        </div>
+
+        <div class="actions" style="justify-content:space-between">
+          <button type="button" class="btn small" id="xray-toggle-btn" aria-pressed="true">
+            Vision Rayons-X : ON
+          </button>
+          <button type="button" class="btn small" id="camera-toggle-btn">
+            Caméra : Joueur
+          </button>
+          <button type="button" class="btn small" id="reset-score-btn">
+            Score à 0
+          </button>
+        </div>
+      </div>
+
+      <!-- PANNEAU MODE 1 & 3 : CHOIX DU SERVICE REÇU & ANGLE FIN -->
+      <div class="card stack" id="panel-return-controls" style="padding:18px">
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px">CHOISIR L’ENTRAÎNEMENT AU RETOUR</span>
+          <label class="field">
+            Service envoyé par le Coach 3D
+            <select id="drill-serve-select">
+              <option value="random_guided">Aléatoire progressif (Tous les services)</option>
+              <option value="backspin">1. Service Coupé Court (plonge au filet)</option>
+              <option value="topspin">2. Service Bombe Lifté (gicle dehors)</option>
+              <option value="pendulum">3. Service Pioche — Latéral (fuit à droite)</option>
+              <option value="tomahawk">4. Service Marteau — Lebrun (fuit à gauche)</option>
+              <option value="nospin">5. Faux Coupé Mou — Sans effet (piège !)</option>
+              <option value="sidespin_cut">6. Coupé-Latéral Rentrant (double piège)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="racket-gizmo-box">
+          <div>
+            <strong style="font-size:13px;display:block">Réglage fin de ta raquette</strong>
+            <small id="gizmo-hint-text">Molette souris ou curseurs ci-dessous</small>
+          </div>
+          <svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true">
+            <line x1="6" y1="44" x2="58" y2="44" stroke="var(--line-strong)" stroke-dasharray="3 3"/>
+            <g id="gizmo-paddle-svg" transform="translate(32, 26) rotate(-34)">
+              <line x1="0" y1="-18" x2="0" y2="18" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="-3" y1="-16" x2="-3" y2="16" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="sim-pitch-range">Inclinaison (Fermée ↔ Ouverte)</label>
+            <output id="sim-pitch-out" for="sim-pitch-range">+34°</output>
+          </div>
+          <input type="range" id="sim-pitch-range" min="-40" max="45" value="34">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="sim-yaw-range">Orientation latérale (Gauche ↔ Droite)</label>
+            <output id="sim-yaw-out" for="sim-yaw-range">0°</output>
+          </div>
+          <input type="range" id="sim-yaw-range" min="-30" max="30" value="0">
+        </div>
+      </div>
+
+      <!-- PANNEAU MODE 2 : ATELIER DU SERVEUR (CONTRÔLE TON AVATAR 3D !) -->
+      <div class="card stack" id="panel-serve-controls" style="padding:18px" hidden>
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px">ATELIER SERVEUR · TON AVATAR 3D</span>
+          <label class="field">
+            Mission de service à réussir
+            <select id="serve-mission-select">
+              <option value="free">Entraînement libre : teste tous les effets</option>
+              <option value="m_short_cut">Mission 1 : Coupé court (2 rebonds sur sa table !)</option>
+              <option value="m_pendulum">Mission 2 : Pioche latérale qui sort son coup droit</option>
+              <option value="m_tomahawk">Mission 3 : Marteau rapide dans son revers</option>
+              <option value="m_fake">Mission 4 : Faux-coupé mou (le faire lever la balle !)</option>
+            </select>
+          </label>
+        </div>
+
+        <div>
+          <strong style="font-size:13.5px;display:block;margin-bottom:8px">Où frottes-tu la balle ? (Clique sur la sphère)</strong>
+          <div class="contact-pad-wrap">
+            <div class="ball-contact-pad" id="ball-contact-pad" role="slider" tabindex="0" aria-label="Point d'impact sur la balle" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+              <div class="contact-reticle" id="contact-reticle"></div>
+            </div>
+            <div style="font-size:13px;display:grid;gap:6px">
+              <div>Zone touchée : <strong id="contact-zone-label" style="color:var(--accent)">Pôle Sud (Coupé pur)</strong></div>
+              <div>Rotation estimée : <strong id="contact-rpm-label" class="mono">68 tr/s</strong></div>
+              <small>Bas = Coupé · Haut = Lifté · Droite = Pioche · Gauche = Marteau · Centre = À plat</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="gap:10px">
+          <label class="field" style="font-size:13px">
+            Type de toucher
+            <select id="serve-brush-select">
+              <option value="heavy">Frotté fin (Max d’effet)</option>
+              <option value="fast">Frotté-frappé (Rapide)</option>
+              <option value="feint">Feinte à plat (Faux coupé)</option>
+            </select>
+          </label>
+
+          <label class="field" style="font-size:13px">
+            1er rebond (Longueur)
+            <select id="serve-length-select">
+              <option value="short">Court (Milieu de ton camp)</option>
+              <option value="long">Long (Près de ta ligne)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>PONG HERO 3D · Simulation physique Magnus &amp; caoutchouc · ADS 1.0</span>
+      <span><a href="index.html">← Retour aux cours, vidéos FR et quiz</a></span>
+    </div>
+  </footer>
+
+  <!-- DIALOG AIDE CONTRÔLES -->
+  <dialog id="help-dialog" aria-labelledby="help-dialog-title" closedby="any">
+    <div class="section-head" style="margin-bottom:12px">
+      <h1 id="help-dialog-title" style="font-size:20px;margin:0">Comment jouer au Simulateur 3D ?</h1>
+      <form method="dialog"><button class="btn small primary" value="close" autofocus>Compris !</button></form>
+    </div>
+    <div class="stack" style="font-size:14px">
+      <div class="notice">
+        <strong>Le secret du jeu (comme au vrai ping-pong) :</strong> Ce n’est pas qu’un jeu de réflexe où l’on met la raquette en face — si ton <strong>angle de raquette</strong> est mauvais, l’effet adverse enverra ta balle dans le filet ou dehors !
+      </div>
+      <div>
+        <strong>En Mode 1 (Retour) &amp; Mode 3 (Match) :</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:6px">
+          <li><strong>Déplacer ta raquette :</strong> Bouge la souris ou le doigt sur l’arène 3D (ou flèches gauche/droite).</li>
+          <li><strong>Choisir l’inclinaison :</strong> Touches <kbd>1</kbd> (Plateau ouvert anti-coupé), <kbd>2</kbd> (Neutre/Flip anti-mou), <kbd>3</kbd> (Bloc fermé anti-lifté), ou <strong>molette souris</strong>.</li>
+          <li><strong>Compenser le latéral :</strong> Touches <kbd>Q</kbd> (viser gauche contre la Pioche), <kbd>S</kbd> (centre), <kbd>D</kbd> (viser droite contre le Marteau).</li>
+          <li><strong>Bonus Timing / Glissé :</strong> Clique (ou glisse la souris dans le sens de ton geste) juste au moment où la balle arrive sur ta raquette pour accélérer la remise !</li>
+        </ul>
+      </div>
+      <div>
+        <strong>En Mode 2 (À toi de servir avec ton Avatar 3D) :</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:6px">
+          <li>Clique sur la <strong>sphère blanche</strong> à droite pour choisir où frotter la balle (dessous = coupé, flanc droit = pioche, flanc gauche = marteau, dessus = lifté).</li>
+          <li>Choisis un 1er rebond <strong>Court</strong> (pour faire 2 rebonds chez l’adversaire) ou <strong>Long</strong>, puis appuie sur <kbd>Espace</kbd> !</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
